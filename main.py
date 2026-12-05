@@ -21,9 +21,12 @@ def main() -> None:
     assert 1 <= len(LINE) <= 140, f"line is {len(LINE)} chars, must be 1-140"
     assert LINE.strip(), "line must not be only white space"
     assert "\n" not in LINE, "line must be a single line"
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
+    output_dir = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "")
+    output_dir_path = Path(output_dir)
+    output_dir_path.mkdir(parents=True, exist_ok=True)
+    entry_path = Path(
+        os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
+    )
     entry_path.write_text(LINE, encoding="utf-8")
     written = entry_path.read_text(encoding="utf-8")
     assert written == LINE, "round-trip mismatch"
